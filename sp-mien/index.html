@@ -204,7 +204,7 @@ function alertBox(t){$("qBody").insertAdjacentHTML("afterbegin",`<p class="note"
 function result(r){
   $("rLabel").textContent=`${r.name} · Lần ${r.n}${r.n===1?" (lần tính điểm)":""}`;
   $("rScore").textContent=`${r.score}/${r.total}`;$("rScore").style.color=r.pass?"var(--ok)":"var(--bad)";
-  $("rPass").innerHTML=`<span class="pill ${r.pass?"ok":"bad"}">${r.pass?"Đạt":"Chưa đạt"}</span> &nbsp;${Math.round(r.score/r.total*100)}% · cần từ 90% · ${Math.floor(r.secs/60)} phút ${r.secs%60} giây`;
+  $("rPass").innerHTML=`<span class="pill ${r.pass?"ok":"bad"}">${r.pass?"Đạt":"Chưa đạt"}</span> &nbsp;${Math.round(r.score/r.total*100)}% · cần từ 80% · ${Math.floor(r.secs/60)} phút ${r.secs%60} giây`;
   $("rSteps").innerHTML=r.steps.length?r.steps.map(s=>`<div>• ${esc(s)}</div>`).join(""):"Bạn làm đúng hết. Rất tốt!";
   $("rList").innerHTML=r.review.map(v=>`<div class="rv"><b>${esc(v.q)}</b><div class="a">Đáp án: ${esc(v.a).replace(/\n/g,"<br>")}</div><div class="mute">${esc(v.e)} · ${esc(v.s)}</div></div>`).join("");
   show("vResult");
