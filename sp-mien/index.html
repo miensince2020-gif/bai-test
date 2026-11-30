@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kiểm tra kiến thức sản phẩm miên</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday training tool, calm and exact, for a premium áo dài brand
+   IDEA a GIAO order slip / exam paper: burgundy header band, white sheet, one question at a time
+   PICTURE the live question card itself, large, with the order slip or screenshot drawn inside it
+   COLOUR GIAO burgundy #6e1423 band, white sheet, blush #f6e4e2 fields, green pass / red fail
+   TYPE Be Vietnam Pro 800 titles + Be Vietnam Pro text
+   LAYOUT band with title + tabs; one centred 760px column for the sheet; stacks naturally on phone */
+:root{color-scheme:light dark;--bg:light-dark(#faf3f2,#170b0d);--sheet:light-dark(#ffffff,#22120f);--ink:light-dark(#1d1416,#f4e9e8);--mute:light-dark(#6d5b5e,#c3adab);--line:light-dark(#ead6d3,#3d2624);--brand:#6e1423;--brand2:light-dark(#8e1d2f,#d36a7a);--blush:light-dark(#f6e4e2,#33191c);--ok:light-dark(#17724a,#5fd39a);--okbg:light-dark(#e3f4ea,#12301f);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe6e4,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:26px max(5vw,16px) 0}
+.hin{max-width:960px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:.02em;opacity:.85;font-size:14px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 18px;text-wrap:balance}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;color:#fff;border:0;border-radius:10px 10px 0 0;padding:12px 18px;font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer;opacity:.8;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:24px max(5vw,16px) 56px}
+.wrap{max-width:960px;margin:0 auto}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3.5vw,36px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.fig{background:var(--blush);border-radius:12px;padding:14px}
+.fig b{display:block;font-size:clamp(26px,4vw,36px);line-height:1;color:var(--brand2);font-weight:800}
+.fig span{font-size:14px;color:var(--mute)}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 12px}
+.mute{color:var(--mute);font-size:14px}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=text]{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand2) 45%,transparent);outline-offset:2px}
+.btn{font:700 16px "Be Vietnam Pro",sans-serif;border:0;border-radius:12px;padding:13px 22px;min-height:48px;cursor:pointer;background:var(--brand);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hist{list-style:none;padding:0;margin:12px 0 0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.pill{font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.bar{height:8px;background:var(--blush);border-radius:99px;overflow:hidden;margin:4px 0 20px}
+.bar i{display:block;height:100%;background:var(--brand2);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.kind{font-weight:700;color:var(--brand2)}
+.qtext{font-size:clamp(19px,2.6vw,23px);line-height:1.35;font-weight:700;margin:6px 0 18px;text-wrap:pretty}
+.slip{border:1.5px dashed var(--brand2);border-radius:12px;padding:14px 16px;margin:0 0 18px;background:var(--blush);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.slip dt{color:var(--mute)}.slip dd{margin:0;font-weight:600}
+.shot{display:block;max-width:100%;border-radius:10px;border:1px solid var(--line);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:500 16px/1.45 "Be Vietnam Pro",sans-serif;background:var(--sheet);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--brand2)}
+.opt[aria-pressed=true]{border-color:var(--brand2);background:var(--blush);box-shadow:inset 0 0 0 1px var(--brand2)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--brand2);font-weight:800;font-size:14px}
+.opt[aria-pressed=true] .k{background:var(--brand2);color:#fff}
+.nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums .opt{justify-content:center;font-size:20px;font-weight:800}
+.ord{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ord li{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;background:var(--sheet)}
+.ord .n{flex:none;font-weight:800;color:var(--brand2);width:22px}
+.ord .t{flex:1}
+.ord button{flex:none;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);font-size:18px;cursor:pointer}
+.ord button:disabled{opacity:.3}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.score{font-size:clamp(56px,10vw,88px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.review{margin-top:24px;display:grid;gap:12px}
+.rv{border-left:4px solid var(--bad);background:var(--badbg);border-radius:0 12px 12px 0;padding:12px 16px}
+.rv b{display:block;margin-bottom:4px}
+.rv .a{color:var(--ok);font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--blush)}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.hb .tr{height:10px;background:var(--blush);border-radius:99px;overflow:hidden}.hb .tr i{display:block;height:100%;background:var(--bad)}
+.note{background:var(--blush);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig{padding:10px}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}.hb{grid-template-columns:minmax(0,1fr) 70px 40px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header><div class="hin">
+  <div class="brand">miên · Đào tạo nội bộ</div>
+  <h1>Kiểm tra kiến thức sản phẩm miên</h1>
+</div></header>
+<main><div class="wrap">
+<section id="vStart" class="sheet">
+  <div class="grid2">
+    <div>
+      <h2>Bài test theo TÀI LIỆU SẢN PHẨM – miên</h2>
+      <p>Gồm trắc nghiệm, tình huống tư vấn khách và sắp xếp thứ tự: chất liệu, giá, chọn size, quy tắc restock, gợi ý mua kèm và điều hướng sang sản phẩm win. Làm xong sẽ thấy ngay câu sai và đáp án đúng để ôn lại.</p>
+      <div class="figs">
+        <div class="fig"><b>40</b><span>câu hỏi</span></div>
+        <div class="fig"><b>80%</b><span>để đạt (32/40)</span></div>
+        <div class="fig"><b id="fMax">∞</b><span>không giới hạn lần làm</span></div>
+      </div>
+      <p class="mute">Bài để tự kiểm tra kiến thức – làm bao nhiêu lần cũng được, mỗi lần một đề khác. Ghi đúng họ tên đầy đủ, mỗi lần làm dùng cùng một tên.</p>
+    </div>
+    <div>
+      <label for="name">Họ tên đầy đủ</label>
+      <input id="name" type="text" autocomplete="name" placeholder="VD: Nguyễn Thị Lan">
+      <div class="row" style="margin-top:14px">
+        <button id="start" class="btn">Bắt đầu làm bài</button>
+        <span id="left" class="mute"></span>
+      </div>
+      <p id="warn" class="note" hidden></p>
+      <ul id="hist" class="hist"></ul>
+    </div>
+  </div>
+</section>
+<section id="vQuiz" class="sheet" hidden>
+  <div class="qhead"><span id="qPos"></span><span id="qKind" class="kind"></span><span id="qTime"></span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div id="qBody"></div>
+  <div class="nav">
+    <button id="prev" class="btn ghost">← Câu trước</button>
+    <button id="next" class="btn">Câu tiếp →</button>
+  </div>
+</section>
+<section id="vResult" class="sheet" hidden>
+  <div class="grid2">
+    <div>
+      <div class="mute" id="rLabel"></div>
+      <div class="score" id="rScore"></div>
+      <p id="rPass" style="margin-top:10px"></p>
+      <p class="mute">Kết quả đã được lưu.</p>
+    </div>
+    <div>
+      <h2>Bước nên ôn lại</h2>
+      <div id="rSteps" class="mute"></div>
+      <div class="row" style="margin-top:14px"><button id="again" class="btn ghost">Về trang đầu</button></div>
+    </div>
+  </div>
+  <div class="review" id="rList"></div>
+</section>
+</div></main>
+<script>
+{
+const IMG={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtD=ts=>new Date(ts).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+let P=null,ans={},cur=0,t0=0,tick=null,busy=false;
+const API="https://script.google.com/macros/s/AKfycbxBHASqQVir2q2vN0zCOyuqil7BuCBpX0MYqOJlhDH2c-URCgiG6yhMsaLbrF49bWZB/exec";const run=(fn,...a)=>fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args:a})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
+function show(v){for(const s of ["vStart","vQuiz","vResult"])$(s).hidden=s!==v;window.scrollTo(0,0)}
+function warn(t){$("warn").hidden=!t;$("warn").textContent=t||""}
+async function loadHist(){
+  const name=$("name").value.trim();if(name.length<2){$("hist").innerHTML="";$("left").textContent="";return}
+  try{const h=await run("getHistory",name);$("fMax").textContent=h.max||"∞";
+    $("hist").innerHTML=h.list.map((a,i)=>`<li><span>Lần ${i+1}${i===0?" (tính điểm)":""} · ${esc(fmtD(a.at))}</span><span class="pill ${a.pass?"ok":"bad"}">${a.score}/${a.total} · ${a.pass?"Đạt":"Chưa đạt"}</span></li>`).join("");
+    const left=h.max?h.max-h.list.length:1;$("left").textContent=!h.max?`Đã làm ${h.list.length} lần`:left>0?`Còn ${left}/${h.max} lần`:`Đã làm đủ ${h.max} lần`;$("start").disabled=left<=0;
+  }catch(e){}
+}
+$("name").addEventListener("change",loadHist);
+$("start").onclick=async()=>{
+  if(busy)return;const name=$("name").value.trim();
+  if(name.length<2){warn("Nhập họ tên đầy đủ trước khi làm bài.");$("name").focus();return}
+  busy=true;$("start").disabled=true;$("start").textContent="Đang tạo đề…";warn("");
+  try{P=await run("getPaper",name);ans={};cur=0;t0=Date.now();clearInterval(tick);
+    tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("qTime").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},1000);
+    show("vQuiz");renderQ();
+  }catch(e){warn(e.message||String(e))}
+  busy=false;$("start").disabled=false;$("start").textContent="Bắt đầu làm bài";
+};
+function renderQ(){
+  const q=P.paper[cur];
+  $("qPos").textContent=`Câu ${cur+1}/${P.paper.length}`;$("qKind").textContent=q.kind;$("qBar").style.width=`${cur/P.paper.length*100}%`;
+  let h="";
+  if(q.slip)h+=`<dl class="slip">${Object.entries(q.slip).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+  if(q.img)h+=`<img class="shot" src="${IMG[q.img.replace(/^img\/|\.jpg$/g,"")]||""}" alt="Ảnh màn hình Haravan có đánh số 1 đến 4">`;
+  h+=`<div class="qtext">${esc(q.q)}</div>`;
+  if(q.t==="ord"){
+    if(!ans[q.id])ans[q.id]=q.o.map(o=>o.c);
+    const a=ans[q.id],tx=Object.fromEntries(q.o.map(o=>[o.c,o.x]));
+    h+=`<p class="mute">Dùng nút ↑ ↓ để đưa bước lên / xuống.</p><ol class="ord">${a.map((c,p)=>`<li><span class="n">${p+1}</span><span class="t">${esc(tx[c])}</span><button data-mv="${p}:-1" aria-label="Lên" ${p===0?"disabled":""}>↑</button><button data-mv="${p}:1" aria-label="Xuống" ${p===a.length-1?"disabled":""}>↓</button></li>`).join("")}</ol>`;
+  }else if(q.t==="img"){
+    h+=`<div class="opts nums">${q.o.map(o=>`<button class="opt" data-a="${esc(o.c)}" aria-pressed="${ans[q.id]===o.c}">${esc(o.x)}</button>`).join("")}</div>`;
+  }else{
+    h+=`<div class="opts">${q.o.map((o,p)=>`<button class="opt" data-a="${esc(o.c)}" aria-pressed="${ans[q.id]===o.c}"><span class="k">${"ABCD"[p]}</span><span>${esc(o.x)}</span></button>`).join("")}</div>`;
+  }
+  $("qBody").innerHTML=h;$("prev").disabled=cur===0;
+  $("next").textContent=cur===P.paper.length-1?"Nộp bài":"Câu tiếp →";$("next").disabled=ans[q.id]===undefined;
+}
+$("qBody").addEventListener("click",e=>{
+  const q=P.paper[cur],b=e.target.closest("button");if(!b)return;
+  if(b.dataset.a!==undefined){ans[q.id]=b.dataset.a;for(const x of $("qBody").querySelectorAll(".opt"))x.setAttribute("aria-pressed",x===b);$("next").disabled=false}
+  if(b.dataset.mv){const [p,d]=b.dataset.mv.split(":").map(Number),a=ans[q.id];[a[p],a[p+d]]=[a[p+d],a[p]];renderQ()}
+});
+$("prev").onclick=()=>{if(cur>0){cur--;renderQ()}};
+$("next").onclick=async()=>{
+  if(cur<P.paper.length-1){cur++;renderQ();return}
+  if(busy)return;busy=true;$("next").disabled=true;$("next").textContent="Đang chấm…";
+  try{const r=await run("submit",P.token,ans);clearInterval(tick);result(r)}
+  catch(e){alertBox(e.message||String(e));$("next").disabled=false;$("next").textContent="Nộp bài"}
+  busy=false;
+};
+function alertBox(t){$("qBody").insertAdjacentHTML("afterbegin",`<p class="note">${esc(t)}</p>`)}
+function result(r){
+  $("rLabel").textContent=`${r.name} · Lần ${r.n}${r.n===1?" (lần tính điểm)":""}`;
+  $("rScore").textContent=`${r.score}/${r.total}`;$("rScore").style.color=r.pass?"var(--ok)":"var(--bad)";
+  $("rPass").innerHTML=`<span class="pill ${r.pass?"ok":"bad"}">${r.pass?"Đạt":"Chưa đạt"}</span> &nbsp;${Math.round(r.score/r.total*100)}% · cần từ 90% · ${Math.floor(r.secs/60)} phút ${r.secs%60} giây`;
+  $("rSteps").innerHTML=r.steps.length?r.steps.map(s=>`<div>• ${esc(s)}</div>`).join(""):"Bạn làm đúng hết. Rất tốt!";
+  $("rList").innerHTML=r.review.map(v=>`<div class="rv"><b>${esc(v.q)}</b><div class="a">Đáp án: ${esc(v.a).replace(/\n/g,"<br>")}</div><div class="mute">${esc(v.e)} · ${esc(v.s)}</div></div>`).join("");
+  show("vResult");
+}
+$("again").onclick=()=>{loadHist();show("vStart")};
+}
+</script>
+</body></html>

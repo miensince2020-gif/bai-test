@@ -94,13 +94,13 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--blush)}
   <div class="grid2">
     <div>
       <h2>{{SUBTITLE}}</h2>
-      <p>Gồm trắc nghiệm, tình huống đơn thật, sắp xếp thứ tự bước và nhìn ảnh chọn chỗ bấm. Làm xong sẽ thấy ngay câu sai và đáp án đúng để ôn lại.</p>
+      <p>{{INTRO}}</p>
       <div class="figs">
         <div class="fig"><b>{{N}}</b><span>câu hỏi</span></div>
         <div class="fig"><b>{{PASS_PCT}}%</b><span>để đạt ({{PASS_N}}/{{N}})</span></div>
-        <div class="fig"><b id="fMax">{{MAX}}</b><span>lần làm tối đa</span></div>
+        <div class="fig"><b id="fMax">{{MAX}}</b><span>{{MAX_LABEL}}</span></div>
       </div>
-      <p class="mute">Điểm lần 1 dùng để đánh giá thử việc / chất lượng nhân viên. Các lần sau để ôn luyện. Ghi đúng họ tên đầy đủ, mỗi lần làm dùng cùng một tên.</p>
+      <p class="mute">{{NOTE}}</p>
     </div>
     <div>
       <label for="name">Họ tên đầy đủ</label>
@@ -152,9 +152,9 @@ function show(v){for(const s of ["vStart","vQuiz","vResult"])$(s).hidden=s!==v;w
 function warn(t){$("warn").hidden=!t;$("warn").textContent=t||""}
 async function loadHist(){
   const name=$("name").value.trim();if(name.length<2){$("hist").innerHTML="";$("left").textContent="";return}
-  try{const h=await run("getHistory",name);$("fMax").textContent=h.max;
+  try{const h=await run("getHistory",name);$("fMax").textContent=h.max||"∞";
     $("hist").innerHTML=h.list.map((a,i)=>`<li><span>Lần ${i+1}${i===0?" (tính điểm)":""} · ${esc(fmtD(a.at))}</span><span class="pill ${a.pass?"ok":"bad"}">${a.score}/${a.total} · ${a.pass?"Đạt":"Chưa đạt"}</span></li>`).join("");
-    const left=h.max-h.list.length;$("left").textContent=left>0?`Còn ${left}/${h.max} lần`:`Đã làm đủ ${h.max} lần`;$("start").disabled=left<=0;
+    const left=h.max?h.max-h.list.length:1;$("left").textContent=!h.max?`Đã làm ${h.list.length} lần`:left>0?`Còn ${left}/${h.max} lần`:`Đã làm đủ ${h.max} lần`;$("start").disabled=left<=0;
   }catch(e){}
 }
 $("name").addEventListener("change",loadHist);

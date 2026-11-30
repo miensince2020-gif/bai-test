@@ -22,7 +22,9 @@ n = cfg['n_questions']; pr = cfg['pass_rate']
 page = open(os.path.join(here, 'page.html')).read()
 for k, v in {'TAB_TITLE': cfg['tab_title'], 'BRAND_LINE': cfg['brand_line'], 'HEADLINE': cfg['headline'],
              'SUBTITLE': cfg['subtitle'], 'N': n, 'PASS_PCT': round(pr*100), 'PASS_N': -(-int(n*pr*1000)//1000),
-             'MAX': cfg['max_attempts']}.items():
+             'MAX': cfg['max_attempts'] or '∞', 'MAX_LABEL': 'lần làm tối đa' if cfg['max_attempts'] else 'không giới hạn lần làm',
+             'INTRO': cfg.get('intro','Gồm trắc nghiệm, tình huống thực tế và sắp xếp thứ tự. Làm xong sẽ thấy ngay câu sai và đáp án đúng để ôn lại.'),
+             'NOTE': cfg.get('note','Điểm lần 1 dùng để đánh giá. Các lần sau để ôn luyện. Ghi đúng họ tên đầy đủ, mỗi lần làm dùng cùng một tên.')}.items():
     page = page.replace('{{'+k+'}}', str(v))
 page = page.replace('__IMG__', json.dumps(imgs)).replace('__API__', cfg['api_url'])
 dest = os.path.join(os.path.dirname(here), cfg['slug']); os.makedirs(dest, exist_ok=True)

@@ -1,6 +1,6 @@
 
 const BY_ID = Object.fromEntries(Q.map(q => [q.id, q]));
-const KIND = {mc:'Trắc nghiệm', sc:'Tình huống đơn', ord:'Sắp xếp thứ tự', img:'Nhìn ảnh chọn chỗ bấm'};
+const KIND = Object.assign({mc:'Trắc nghiệm', sc:'Tình huống', ord:'Sắp xếp thứ tự', img:'Nhìn ảnh chọn chỗ bấm'}, typeof KIND_LABELS !== 'undefined' ? KIND_LABELS : {});
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
@@ -42,7 +42,7 @@ function getPaper(name) {
   name = String(name || '').trim();
   if (name.length < 2) throw new Error('Nhập họ tên trước khi làm bài.');
   const hist = getHistory(name);
-  if (hist.list.length >= MAX_ATTEMPTS) throw new Error('Bạn đã làm đủ ' + MAX_ATTEMPTS + ' lần.');
+  if (MAX_ATTEMPTS && hist.list.length >= MAX_ATTEMPTS) throw new Error('Bạn đã làm đủ ' + MAX_ATTEMPTS + ' lần.');
   const pick = (t, n) => shuffle_(Q.filter(q => q.t === t)).slice(0, n);
   const imgs = pick('img', MIX.img), ords = pick('ord', MIX.ord), scs = pick('sc', MIX.sc);
   const mcs = pick('mc', N_QUESTIONS - imgs.length - ords.length - scs.length);
@@ -74,7 +74,7 @@ function submit(token, answers) {
     if (!raw) throw new Error('Phiên làm bài đã hết hạn (quá 6 tiếng) hoặc đã nộp. Vui lòng làm lại.');
     const p = JSON.parse(raw); cache.remove('p_' + token);
     const hist = getHistory(p.name);
-    if (hist.list.length >= MAX_ATTEMPTS) throw new Error('Bạn đã làm đủ ' + MAX_ATTEMPTS + ' lần.');
+    if (MAX_ATTEMPTS && hist.list.length >= MAX_ATTEMPTS) throw new Error('Bạn đã làm đủ ' + MAX_ATTEMPTS + ' lần.');
     const ids = Object.keys(p.key), wrong = [];
     ids.forEach(id => {
       const k = p.key[id], a = answers ? answers[id] : null;
