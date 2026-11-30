@@ -131,3 +131,28 @@ function rebuild_() {
 
 // Chạy 1 lần sau khi dán code để tạo sẵn các tab
 function setup() { sheet_(SH_LOG, LOG_HEADER); rebuild_(); }
+
+// Ảnh minh hoạ: các file quiz_*.jpg nằm cùng thư mục với Google Sheet này
+function getImages() {
+  const out = {};
+  try {
+    const folder = DriveApp.getFileById(ss_().getId()).getParents().next();
+    ['list', 'order', 'cod', 'transfer'].forEach(k => {
+      const it = folder.getFilesByName('quiz_' + k + '.jpg');
+      if (it.hasNext()) out[k] = 'data:image/jpeg;base64,' + Utilities.base64Encode(it.next().getBlob().getBytes());
+    });
+  } catch (e) {}
+  return out;
+}
+
+// API cho trang bài test đặt ngoài (GitHub Pages): POST {fn, args}
+function doPost(e) {
+  let out;
+  try {
+    const req = JSON.parse(e.postData.contents);
+    const fns = { getHistory: getHistory, getPaper: getPaper, submit: submit };
+    if (!fns[req.fn]) throw new Error('Hàm không hợp lệ');
+    out = { ok: true, data: fns[req.fn].apply(null, req.args || []) };
+  } catch (err) { out = { ok: false, error: String(err && err.message || err) }; }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
