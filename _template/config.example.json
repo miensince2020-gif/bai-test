@@ -1,0 +1,13 @@
+{
+  "slug": "ten-bai-test",
+  "tab_title": "Kiểm tra quy trình ... – GIAO",
+  "brand_line": "GIAO by miên · Đào tạo nội bộ",
+  "headline": "Kiểm tra quy trình ...",
+  "subtitle": "Bài test theo tài liệu ...",
+  "n_questions": 25,
+  "pass_rate": 0.9,
+  "max_attempts": 3,
+  "mix": {"img": 4, "ord": 4, "sc": 6},
+  "api_url": "https://script.google.com/macros/s/XXXX/exec",
+  "images": {"order": "img/order.jpg"}
+}
