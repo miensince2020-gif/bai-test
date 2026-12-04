@@ -100,7 +100,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--blush)}
         <div class="fig"><b>80%</b><span>để đạt (32/40)</span></div>
         <div class="fig"><b id="fMax">∞</b><span>không giới hạn lần làm</span></div>
       </div>
-      <p class="mute">Bài để tự kiểm tra kiến thức – làm bao nhiêu lần cũng được, mỗi lần một đề khác. Ghi đúng họ tên đầy đủ, mỗi lần làm dùng cùng một tên.</p>
+      <p class="mute">3 lượt bắt buộc: mỗi tuần 1 lần, hạn 23:59 Chủ nhật 6/12, 13/12, 20/12. Lần làm đầu tiên trong mỗi tuần được tính. Ngoài ra tự làm thêm không giới hạn để ôn, mỗi lần một đề khác. Ghi đúng họ tên đầy đủ, mỗi lần làm dùng cùng một tên.</p>
     </div>
     <div>
       <label for="name">Họ tên đầy đủ</label>
@@ -153,7 +153,7 @@ function warn(t){$("warn").hidden=!t;$("warn").textContent=t||""}
 async function loadHist(){
   const name=$("name").value.trim();if(name.length<2){$("hist").innerHTML="";$("left").textContent="";return}
   try{const h=await run("getHistory",name);$("fMax").textContent=h.max||"∞";
-    $("hist").innerHTML=h.list.map((a,i)=>`<li><span>Lần ${i+1}${i===0?" (tính điểm)":""} · ${esc(fmtD(a.at))}</span><span class="pill ${a.pass?"ok":"bad"}">${a.score}/${a.total} · ${a.pass?"Đạt":"Chưa đạt"}</span></li>`).join("");
+    $("hist").innerHTML=h.list.map((a,i)=>`<li><span>Lần ${i+1} · ${esc(fmtD(a.at))}</span><span class="pill ${a.pass?"ok":"bad"}">${a.score}/${a.total} · ${a.pass?"Đạt":"Chưa đạt"}</span></li>`).join("");
     const left=h.max?h.max-h.list.length:1;$("left").textContent=!h.max?`Đã làm ${h.list.length} lần`:left>0?`Còn ${left}/${h.max} lần`:`Đã làm đủ ${h.max} lần`;$("start").disabled=left<=0;
   }catch(e){}
 }
@@ -202,7 +202,7 @@ $("next").onclick=async()=>{
 };
 function alertBox(t){$("qBody").insertAdjacentHTML("afterbegin",`<p class="note">${esc(t)}</p>`)}
 function result(r){
-  $("rLabel").textContent=`${r.name} · Lần ${r.n}${r.n===1?" (lần tính điểm)":""}`;
+  $("rLabel").textContent=`${r.name} · Lần ${r.n}`;
   $("rScore").textContent=`${r.score}/${r.total}`;$("rScore").style.color=r.pass?"var(--ok)":"var(--bad)";
   $("rPass").innerHTML=`<span class="pill ${r.pass?"ok":"bad"}">${r.pass?"Đạt":"Chưa đạt"}</span> &nbsp;${Math.round(r.score/r.total*100)}% · cần từ 80% · ${Math.floor(r.secs/60)} phút ${r.secs%60} giây`;
   $("rSteps").innerHTML=r.steps.length?r.steps.map(s=>`<div>• ${esc(s)}</div>`).join(""):"Bạn làm đúng hết. Rất tốt!";
