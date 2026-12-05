@@ -154,7 +154,7 @@ async function loadHist(){
   const name=$("name").value.trim();if(name.length<2){$("hist").innerHTML="";$("left").textContent="";return}
   try{const h=await run("getHistory",name);$("fMax").textContent=h.max;
     $("hist").innerHTML=h.list.map((a,i)=>`<li><span>Lần ${i+1} · ${esc(fmtD(a.at))}</span><span class="pill ${a.pass?"ok":"bad"}">${a.score}/${a.total} · ${a.pass?"Đạt":"Chưa đạt"}</span></li>`).join("");
-    const left=h.max-h.list.length;$("left").textContent=left>0?`Còn ${left}/${h.max} lần`:`Đã làm đủ ${h.max} lần`;$("start").disabled=left<=0;
+    const left=h.max?h.max-h.list.length:1;$("left").textContent=!h.max?`Đã làm ${h.list.length} lần`:left>0?`Còn ${left}/${h.max} lần`:`Đã làm đủ ${h.max} lần`;$("start").disabled=left<=0;
   }catch(e){}
 }
 $("name").addEventListener("change",loadHist);
